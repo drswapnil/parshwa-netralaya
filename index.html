@@ -35,6 +35,10 @@
   },
   "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "NABH Entry Level Certification (SHCO)", "identifier": "PESHCO-2018-0405"},
   "foundingDate": "2009",
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "10:00", "closes": "13:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "17:00", "closes": "19:00"}
+  ],
   "url": "https://drswapnil.github.io/parshwa-netralaya/",
   "employee": [
     {"@type": "Physician", "name": "Dr. Swapnil Kothari", "description": "MBBS, DNB, MNAMS, FAICO, FRCS (I)", "image": "https://drswapnil.github.io/parshwa-netralaya/assets/doctors/dr-swapnil-kothari.jpg"},
@@ -172,7 +176,7 @@
 
   /* nabh */
   .nabh{display:flex; gap:18px; align-items:center; margin-top:26px; padding:18px 20px; border-radius:var(--radius); background:var(--ice); border:1px solid #cfe3f6}
-  .nabh .seal{width:56px; height:56px; flex:none; border-radius:50%; background:#fff; display:grid; place-items:center; color:#1a7f3c; border:2px solid #1a7f3c; font-weight:700; font-size:.72rem; letter-spacing:.04em}
+  .nabh .seal{width:96px; height:auto; flex:none}
   .nabh b{display:block; color:var(--navy)}
   .nabh span{font-size:.88rem; color:var(--muted)}
 
@@ -212,6 +216,8 @@
   footer .wrap{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap}
   footer b{color:#fff; font-family:var(--serif); font-size:1.15rem; font-weight:600}
   footer a{color:#cfe0f3}
+  .foot-right{display:flex; flex-direction:column; align-items:flex-end; gap:10px}
+  .foot-right img{background:#fff; border-radius:10px; padding:6px}
   footer .disc{max-width:560px; font-size:.82rem; color:#7f93ad; margin-top:10px}
 
   /* floating WhatsApp */
@@ -219,6 +225,7 @@
   .fab svg{width:30px; height:30px}
   .mobile-bar{display:none}
 
+  @media (max-width: 1100px){ .topbar .addr{display:none} }
   @media (max-width: 960px){
     section{padding:64px 0}
     .hero .wrap,.about .wrap,.symptoms .wrap,.contact .wrap{grid-template-columns:1fr; gap:36px}
@@ -240,7 +247,7 @@
     .steps{grid-template-columns:1fr}
     .doc{grid-template-columns:1fr; padding:24px}
     .doc-grid,.tech-grid{grid-template-columns:1fr}
-    .topbar .addr{display:none}
+    .topbar .addr,.topbar .hrs{display:none}
     .brand img{width:52px}
     .brand b{font-size:1.15rem}
     .fab{display:none}
@@ -278,6 +285,7 @@
 <div class="topbar">
   <div class="wrap">
     <span class="addr"><svg width="15" height="15"><use href="#i-pin"/></svg> 36, Opp. Ambedkar Market, Vivekanand Nagar, Jalgaon</span>
+    <span class="hrs"><svg width="15" height="15"><use href="#i-clock"/></svg> Mon–Sat 10–1 &amp; 5–7 · Sun closed</span>
     <span><svg width="15" height="15"><use href="#i-phone"/></svg> <a href="tel:+919404047601">+91 94040 47601</a></span>
   </div>
 </div>
@@ -345,7 +353,7 @@
       <p class="lead">Most vision problems that need surgery, such as cataract, glaucoma, corneal disease and refractive error, start in the front of the eye. Parshwa Netralaya was built around this one area so patients get specialist diagnosis and surgery without travelling to a metro city. We have served Jalgaon since 2009.</p>
       <p>We see routine cases as well as complicated ones: dense or traumatic cataracts, high astigmatism, advanced glaucoma, corneal scarring and repeat surgeries. Our surgeons plan each operation for the individual eye and explain every option, including its cost, before you decide.</p>
       <div class="nabh">
-        <div class="seal">NABH</div>
+        <img class="seal" src="assets/nabh-certified.png" alt="NABH Entry Level Certified: Patient Safety &amp; Quality of Care" width="96" height="70">
         <div><b>NABH certified: Entry Level, Small Healthcare Organisation</b><span>National Accreditation Board for Hospitals &amp; Healthcare Providers · Certified since 2018 · Certificate No. PESHCO-2018-0405</span></div>
       </div>
     </div>
@@ -578,7 +586,7 @@
       <details><summary>Which lens is best for me: monofocal, toric or multifocal?</summary><p>It depends on your eye measurements, any astigmatism, the health of your eye, and how you use your vision day to day. Toric lenses correct astigmatism. At our centre they are aligned with Precision Toric, a computer-guided markerless system, so the lens sits at the planned axis. Multifocal lenses can reduce the need for glasses at both distance and near. Your surgeon will recommend the right option after examining you.</p></details>
       <details><summary>Am I suitable for LASIK?</summary><p>Suitability depends on your age, how stable your glasses power is, and the thickness and shape of your cornea. A pre-LASIK evaluation shows whether LASIK is safe for you or whether another option would suit you better.</p></details>
       <details><summary>Can glaucoma be cured?</summary><p>Vision lost to glaucoma cannot be restored. But with eye drops, laser treatment or surgery, including MIGS, eye pressure can be controlled to protect your remaining vision. Regular check-ups are essential.</p></details>
-      <details><summary>How do I book an appointment?</summary><p>Call or WhatsApp us on +91 94040 47601. Our team will confirm a convenient time for your visit.</p></details>
+      <details><summary>How do I book an appointment?</summary><p>Call or WhatsApp us on +91 94040 47601. OPD hours are 10 am – 1 pm and 5 pm – 7 pm, Monday to Saturday (closed on Sunday). Our team will confirm a convenient time for your visit.</p></details>
     </div>
   </div>
 </section>
@@ -590,7 +598,7 @@
       <h2>Book your appointment</h2>
       <div class="row"><svg><use href="#i-pin"/></svg><div><b>Address</b>36, Opp. Ambedkar Market, Vivekanand Nagar,<br>Jalgaon, Maharashtra 425001</div></div>
       <div class="row"><svg><use href="#i-phone"/></svg><div><b>Phone &amp; WhatsApp</b><a href="tel:+919404047601">+91 94040 47601</a></div></div>
-      <div class="row"><svg><use href="#i-clock"/></svg><div><b>OPD timings</b>Please call or WhatsApp us for consultation timings and appointments.</div></div>
+      <div class="row"><svg><use href="#i-clock"/></svg><div><b>OPD timings</b>Monday to Saturday: 10:00 am – 1:00 pm and 5:00 pm – 7:00 pm<br>Sunday: Closed</div></div>
       <div class="actions">
         <a class="btn btn-wa" href="https://wa.me/919404047601?text=Hello%20Parshwa%20Netralaya%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> WhatsApp</a>
         <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Parshwa+Netralaya+Vivekanand+Nagar+Jalgaon+425001" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg> Get directions</a>
@@ -613,9 +621,10 @@
       <div>Proprietor: Dr. Swapnil Kothari</div>
       <div>36, Opp. Ambedkar Market, Vivekanand Nagar, Jalgaon 425001</div>
       <div><a href="tel:+919404047601">+91 94040 47601</a></div>
+      <div>OPD: Mon–Sat 10 am – 1 pm, 5 pm – 7 pm · Sunday closed</div>
       <p class="disc">The information on this website is for general awareness only and is not a substitute for a medical consultation. Please consult an eye specialist for diagnosis and treatment.</p>
     </div>
-    <div>© <span id="yr">2026</span> Parshwa Netralaya</div>
+    <div class="foot-right"><img src="assets/nabh-certified.png" alt="NABH Entry Level Certified" width="110" height="80" loading="lazy"><div>© <span id="yr">2026</span> Parshwa Netralaya</div></div>
   </div>
 </footer>
 
