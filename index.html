@@ -33,9 +33,12 @@
     "postalCode": "425001",
     "addressCountry": "IN"
   },
+  "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "NABH Entry Level Certification (SHCO)", "identifier": "PESHCO-2018-0405"},
+  "foundingDate": "2009",
+  "url": "https://drswapnil.github.io/parshwa-netralaya/",
   "employee": [
-    {"@type": "Physician", "name": "Dr. Swapnil Kothari", "description": "MBBS, DNB, MNAMS, FAICO, FRCS(1)"},
-    {"@type": "Physician", "name": "Dr. Rita Kothari", "description": "MBBS, DOMS"}
+    {"@type": "Physician", "name": "Dr. Swapnil Kothari", "description": "MBBS, DNB, MNAMS, FAICO, FRCS (I)", "image": "https://drswapnil.github.io/parshwa-netralaya/assets/doctors/dr-swapnil-kothari.jpg"},
+    {"@type": "Physician", "name": "Dr. Rita Kothari", "description": "MBBS, DOMS", "image": "https://drswapnil.github.io/parshwa-netralaya/assets/doctors/dr-rita-kothari.jpg"}
   ]
 }
 </script>
@@ -146,12 +149,30 @@
 
   /* doctors */
   .doctors{background:var(--soft)}
-  .docs{display:grid; grid-template-columns:repeat(2,1fr); gap:26px}
-  .doc{background:#fff; border:1px solid var(--line); border-radius:20px; padding:30px; display:flex; gap:24px; align-items:flex-start}
-  .avatar{width:92px; height:92px; border-radius:50%; flex:none; display:grid; place-items:center; font-family:var(--serif); font-size:2rem; color:#fff; background:linear-gradient(135deg,var(--navy),var(--blue))}
-  .doc h3{margin-bottom:.15em}
-  .quals{font-weight:600; color:var(--blue); font-size:.92rem; margin-bottom:.8em}
-  .doc p{color:var(--muted); font-size:.95rem; margin:0}
+  .docs{display:grid; gap:26px}
+  .doc{background:#fff; border:1px solid var(--line); border-radius:20px; padding:32px; display:grid; grid-template-columns:180px 1fr; gap:32px; align-items:start}
+  .photo{width:180px; height:180px; border-radius:20px; object-fit:cover; box-shadow:var(--shadow)}
+  .reg{font-size:.78rem; color:var(--muted); margin-top:10px; text-align:center}
+  .doc h3{font-size:1.5rem; margin-bottom:.15em}
+  .quals{font-weight:600; color:var(--blue); font-size:.95rem}
+  .role{font-size:.92rem; color:var(--navy-2); margin:.2em 0 1em}
+  .doc p{color:var(--muted); font-size:.97rem}
+  .doc-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:6px; padding-top:18px; border-top:1px dashed var(--line)}
+  .doc h4{margin:0 0 6px; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--blue)}
+  .doc ul,.tech ul{margin:0; padding:0; list-style:none; font-size:.92rem}
+  .doc li,.tech li{padding:3px 0 3px 20px; position:relative}
+  .doc li::before,.tech li::before{content:""; position:absolute; left:2px; top:11px; width:8px; height:8px; border-radius:50%; background:var(--sky)}
+
+  /* technology */
+  .tech-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+  .tech-col{padding:24px; border:1px solid var(--line); border-radius:var(--radius); background:#fff}
+  .tech-col h3{font-family:var(--sans); font-size:1rem; font-weight:600; margin-bottom:10px}
+
+  /* nabh */
+  .nabh{display:flex; gap:18px; align-items:center; margin-top:26px; padding:18px 20px; border-radius:var(--radius); background:var(--ice); border:1px solid #cfe3f6}
+  .nabh .seal{width:56px; height:56px; flex:none; border-radius:50%; background:#fff; display:grid; place-items:center; color:#1a7f3c; border:2px solid #1a7f3c; font-weight:700; font-size:.72rem; letter-spacing:.04em}
+  .nabh b{display:block; color:var(--navy)}
+  .nabh span{font-size:.88rem; color:var(--muted)}
 
   /* symptoms */
   .symptoms .wrap{display:grid; grid-template-columns:.9fr 1.1fr; gap:56px; align-items:start}
@@ -203,7 +224,7 @@
     .card.feature{grid-column:span 2}
     .card.cta{grid-column:span 1}
     .steps{grid-template-columns:1fr 1fr}
-    .docs{grid-template-columns:1fr}
+    .tech-grid{grid-template-columns:1fr 1fr}
     nav.main{display:none; position:absolute; top:76px; left:0; right:0; background:#fff; flex-direction:column; align-items:stretch; gap:0; padding:10px 22px 20px; border-bottom:1px solid var(--line); box-shadow:var(--shadow)}
     nav.main.open{display:flex}
     nav.main a{padding:12px 0; border-bottom:1px solid var(--line)}
@@ -215,7 +236,8 @@
     .card.feature,.card.cta{grid-column:auto}
     .card.feature ul{columns:1}
     .steps{grid-template-columns:1fr}
-    .doc{flex-direction:column}
+    .doc{grid-template-columns:1fr; padding:24px}
+    .doc-grid,.tech-grid{grid-template-columns:1fr}
     .topbar .addr{display:none}
     .brand img{width:52px}
     .brand b{font-size:1.15rem}
@@ -268,7 +290,7 @@
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#doctors">Doctors</a>
-      <a href="#faq">FAQs</a>
+      <a href="#technology">Technology</a>
       <a href="#contact">Contact</a>
       <a class="btn btn-primary" href="#contact">Book Appointment</a>
     </nav>
@@ -291,9 +313,9 @@
         <a class="btn btn-wa" href="https://wa.me/919404047601?text=Hello%20Parshwa%20Netralaya%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> WhatsApp us</a>
       </div>
       <div class="trust">
-        <div><svg><use href="#i-shield"/></svg> Fellowship-trained surgeon</div>
+        <div><svg><use href="#i-shield"/></svg> NABH certified centre</div>
+        <div><svg><use href="#i-user"/></svg> Trained at Sankara Nethralaya</div>
         <div><svg><use href="#i-lens"/></svg> Toric &amp; multifocal lenses</div>
-        <div><svg><use href="#i-drop"/></svg> MIGS for glaucoma</div>
       </div>
     </div>
     <div class="hero-card">
@@ -318,8 +340,12 @@
     <div>
       <span class="eyebrow">About us</span>
       <h2>A focused centre for complex anterior segment care</h2>
-      <p class="lead">Most vision problems that need surgery, such as cataract, glaucoma, corneal disease and refractive error, start in the front of the eye. Parshwa Netralaya was built around this one area so patients get specialist diagnosis and surgery without travelling to a metro city.</p>
+      <p class="lead">Most vision problems that need surgery, such as cataract, glaucoma, corneal disease and refractive error, start in the front of the eye. Parshwa Netralaya was built around this one area so patients get specialist diagnosis and surgery without travelling to a metro city. We have served Jalgaon since 2009.</p>
       <p>We see routine cases as well as complicated ones: dense or traumatic cataracts, high astigmatism, advanced glaucoma, corneal scarring and repeat surgeries. Our surgeons plan each operation for the individual eye and explain every option, including its cost, before you decide.</p>
+      <div class="nabh">
+        <div class="seal">NABH</div>
+        <div><b>NABH certified: Entry Level, Small Healthcare Organisation</b><span>National Accreditation Board for Hospitals &amp; Healthcare Providers · Certified since 2018 · Certificate No. PESHCO-2018-0405</span></div>
+      </div>
     </div>
     <div class="pillars">
       <div class="pillar"><div class="ic"><svg><use href="#i-scope"/></svg></div><div><h3>Specialist-led diagnosis</h3><p>A detailed eye examination and pre-surgical measurements so the right procedure and lens are chosen for your eye.</p></div></div>
@@ -412,25 +438,106 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Our doctors</span>
-      <h2>Meet the surgeons</h2>
+      <h2>Meet our doctors</h2>
     </div>
     <div class="docs">
       <article class="doc">
-        <div class="avatar" aria-hidden="true">SK</div>
-        <div>
+        <div class="doc-side">
+          <img class="photo" src="assets/doctors/dr-swapnil-kothari.jpg" alt="Dr. Swapnil Kothari" width="180" height="180" loading="lazy">
+          <div class="reg">MMC Reg. No. 2004/03/1522</div>
+        </div>
+        <div class="doc-body">
           <h3>Dr. Swapnil Kothari</h3>
-          <div class="quals">MBBS, DNB, MNAMS, FAICO, FRCS(1)</div>
-          <p>Consultant ophthalmic surgeon specialising in the anterior segment, including cataract surgery with premium lenses, refractive surgery, glaucoma surgery including MIGS, and corneal surgery.</p>
+          <div class="quals">MBBS, DNB, MNAMS, FAICO, FRCS (I)</div>
+          <div class="role">Consultant Ophthalmic Surgeon · Anterior Segment, Cornea &amp; Refractive Surgery</div>
+          <p>Dr. Swapnil Kothari studied medicine at Seth G.S. Medical College and KEM Hospital, Mumbai. DNB residency in ophthalmology followed at Sankara Nethralaya, Chennai (2005–2008), one of India's leading eye institutions. After consultant posts at Rotary Eye Hospital, Dondaicha, and Dr. Ulhas Patil Medical College and Hospital, Jalgaon, Dr. Kothari has led surgery at Parshwa Netralaya since 2009.</p>
+          <p>Dr. Kothari's special interest is lamellar corneal and ocular surface surgery. At Sankara Nethralaya, Dr. Kothari developed a friction–blunt dissection technique for Deep Anterior Lamellar Keratoplasty (DALK), along with the instruments it needs, and the technique was adopted by corneal surgeons there. Dr. Kothari also co-designed the "Riboflavin well" used in collagen cross-linking for keratoconus at Sankara Nethralaya.</p>
+          <div class="doc-grid">
+            <div>
+              <h4>Training</h4>
+              <ul>
+                <li>MBBS: Seth G.S. Medical College &amp; KEM Hospital, Mumbai</li>
+                <li>DNB (Ophthalmology): Sankara Nethralaya, Chennai</li>
+                <li>FAICO: Fellow, All India Collegium of Ophthalmology</li>
+                <li>MNAMS: Member, National Academy of Medical Sciences</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Honours &amp; memberships</h4>
+              <ul>
+                <li>J.R.D. Tata Trust scholarship for excellence (2002–03)</li>
+                <li>ICMR short-term research studentship (2000)</li>
+                <li>Winner, inter-collegiate paediatric ophthalmology quiz, Sankara Nethralaya (2007)</li>
+                <li>Member, AIOS and Maharashtra Ophthalmological Society</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </article>
       <article class="doc">
-        <div class="avatar" aria-hidden="true">RK</div>
-        <div>
+        <div class="doc-side">
+          <img class="photo" src="assets/doctors/dr-rita-kothari.jpg" alt="Dr. Rita Kothari" width="180" height="180" loading="lazy">
+          <div class="reg">MMC Reg. No. 2006/04/2092</div>
+        </div>
+        <div class="doc-body">
           <h3>Dr. Rita Kothari</h3>
           <div class="quals">MBBS, DOMS</div>
-          <p>Consultant ophthalmologist providing comprehensive eye examinations, diagnosis and medical management of eye conditions.</p>
+          <div class="role">Consultant Ophthalmologist</div>
+          <p>Dr. Rita Kothari earned an MBBS from Government Medical College, Aurangabad, and a Diploma in Ophthalmic Medicine &amp; Surgery (DOMS) from the College of Physicians and Surgeons, Mumbai. At Parshwa Netralaya, Dr. Rita Kothari provides comprehensive eye examinations, diagnosis and medical management of eye conditions, and pre- and post-operative care for surgical patients.</p>
+          <div class="doc-grid">
+            <div>
+              <h4>Training</h4>
+              <ul>
+                <li>MBBS: Government Medical College, Aurangabad (MUHS, 2004)</li>
+                <li>DOMS: College of Physicians and Surgeons, Mumbai (2010)</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="tech" id="technology">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Technology</span>
+      <h2>Equipment at our centre</h2>
+      <p class="lead">Accurate measurements and modern surgical platforms are the basis of good outcomes. These are the systems we use.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-col">
+        <h3>Cataract surgery</h3>
+        <ul>
+          <li>Bausch + Lomb Stellaris micro-phacoemulsification system</li>
+          <li>Oertli Swiss-made cold phacoemulsification system</li>
+          <li>Appasamy coaxial operating microscope with recording</li>
+        </ul>
+      </div>
+      <div class="tech-col">
+        <h3>Lens planning &amp; diagnostics</h3>
+        <ul>
+          <li>Tomey OA-2000 swept-source optical biometer with Barrett formula</li>
+          <li>CSO Sirius corneal topography</li>
+          <li>Huvitz optical coherence tomography (OCT)</li>
+          <li>A-scan biometry, auto-refractokeratometry, LED slit lamp with imaging</li>
+        </ul>
+      </div>
+      <div class="tech-col">
+        <h3>Lasers</h3>
+        <ul>
+          <li>Alcon EX500 excimer laser for LASIK</li>
+          <li>Appasamy YAG / SLT combination laser</li>
+        </ul>
+      </div>
+      <div class="tech-col">
+        <h3>Glaucoma evaluation</h3>
+        <ul>
+          <li>Applanation, Perkins and iCare rebound tonometers</li>
+          <li>Gonioscopy</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
